@@ -10,6 +10,10 @@ const roastSettings = document.getElementById('roastSettings');
 const roastActiveChip = document.getElementById('roastActiveChip');
 const turnOffRoastSettings = document.getElementById('turnOffRoastSettings');
 const turnOffRoastChip = document.getElementById('turnOffRoastChip');
+const menuToggle = document.getElementById('menuToggle');
+const menuPanel = document.getElementById('menuPanel');
+const menuBackdrop = document.getElementById('menuBackdrop');
+const menuClose = document.getElementById('menuClose');
 
 let history = [];
 let lastReply = null;
@@ -74,6 +78,23 @@ function initRoastSettings() {
 
 function isAdmin() {
   return !!getAdminToken();
+}
+
+function setMenuOpen(open) {
+  menuPanel.classList.toggle('hidden', !open);
+  menuToggle.classList.toggle('active', open);
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function initMenu() {
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(menuPanel.classList.contains('hidden'));
+  });
+  menuClose.addEventListener('click', () => setMenuOpen(false));
+  menuBackdrop.addEventListener('click', () => setMenuOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
 }
 
 if (isAdmin()) {
@@ -540,6 +561,7 @@ async function openRecentMemories() {
 
 initMemoryToggle();
 initRoastSettings();
+initMenu();
 
 sendBtn.addEventListener('click', sendMessage);
 
