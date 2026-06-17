@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+server-test.err
+server-test.out
+memory/vector-memory.json
+.vercel/
+.vercelignore.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+dist/
+build/
+.expo/

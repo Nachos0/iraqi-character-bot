@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iraqi Bot - Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121e;
+      --elevated: #1a1a2e;
+      --border: #1e1e32;
+      --accent: #d4a030;
+      --text: #e8e0d0;
+      --muted: #8a8070;
+      --font: 'Outfit', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: 24px;
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { color: var(--accent); font-weight: 600; font-size: 22px; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    .token-bar {
+      display: flex; gap: 8px; margin-bottom: 20px; align-items: center;
+    }
+    .token-bar input {
+      flex: 1; max-width: 360px;
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 6px;
+      padding: 8px 12px; font-size: 14px; color: var(--text); font-family: var(--mono); outline: none;
+    }
+    .token-bar input:focus { border-color: var(--accent); }
+    .token-bar button {
+      background: var(--accent); color: var(--bg); border: none; border-radius: 6px;
+      padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .token-bar .status { font-size: 12px; color: var(--muted); margin-left: 8px; }
+    .toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .toolbar button {
+      background: var(--elevated); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 14px; font-size: 13px; cursor: pointer; font-family: var(--font);
+    }
+    .toolbar button:hover { border-color: var(--accent); }
+    .toolbar button.danger { color: #e05050; }
+    .file-list {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 16px; margin-bottom: 20px; max-height: 300px; overflow-y: auto;
+    }
+    .file-list .file {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer;
+    }
+    .file-list .file:last-child { border-bottom: none; }
+    .file-list .file:hover { color: var(--accent); }
+    .file-list .file .key { font-family: var(--mono); font-size: 12px; }
+    .file-list .file .meta { color: var(--muted); font-size: 11px; }
+    .editor {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px;
+    }
+    .editor .editor-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .editor .editor-header span { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+    .editor textarea {
+      width: 100%; min-height: 300px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 12px; font-size: 13px; font-family: var(--mono); color: var(--text); outline: none; resize: vertical;
+    }
+    .editor textarea:focus { border-color: var(--accent); }
+    .editor .editor-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .editor .editor-actions button {
+      padding: 7px 16px; border-radius: 6px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font);
+    }
+    .editor .editor-actions .save { background: var(--accent); color: var(--bg); }
+    .editor .editor-actions .delete { background: #3a1515; color: #e05050; border: 1px solid #5a2020; }
+    .editor .editor-actions .cancel { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
+    .learning-section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px;
+    }
+    .learning-section h3 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+    .learning-section textarea {
+      width: 100%; min-height: 80px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px; font-size: 13px; font-family: var(--font); color: var(--text); outline: none; resize: vertical; margin-bottom: 8px;
+    }
+    .learning-section textarea:focus { border-color: var(--accent); }
+    .learning-section .row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .learning-section .row input {
+      flex: 1;
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 6px;
+      padding: 8px 10px; font-size: 13px; color: var(--text); font-family: var(--font); outline: none;
+    }
+    .learning-section .row input:focus { border-color: var(--accent); }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: var(--elevated); border: 1px solid var(--accent); border-radius: 8px;
+      padding: 10px 18px; font-size: 13px; color: var(--accent);
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Iraqi Bot Admin</h1>
+    <p class="sub">Manage R2 markdown personality files</p>
+
+    <div class="token-bar">
+      <input type="password" id="tokenInput" placeholder="Admin token" />
+      <button id="authBtn">Unlock</button>
+      <span class="status" id="authStatus">Not authenticated</span>
+    </div>
+
+    <div id="adminContent" class="hidden">
+      <div class="toolbar">
+        <button id="refreshBtn">Refresh Cache</button>
+        <button id="listBtn">List Files</button>
+        <button id="newFileBtn">New File</button>
+      </div>
+
+      <div class="file-list" id="fileList">
+        <div style="color: var(--muted); font-size: 13px;">Click "List Files" to load markdown files.</div>
+      </div>
+
+      <div class="editor hidden" id="editor">
+        <div class="editor-header">
+          <span id="editorKey">Select a file</span>
+        </div>
+        <textarea id="editorContent" placeholder="Markdown content..."></textarea>
+        <div class="editor-actions">
+          <button class="save" id="editorSave">Save to R2</button>
+          <button class="delete" id="editorDelete">Delete</button>
+          <button class="cancel" id="editorCancel">Cancel</button>
+        </div>
+      </div>
+
+      <div class="learning-section" id="learningSection">
+        <h3>Add Learned Correction</h3>
+        <div class="row">
+          <input type="text" id="learnUserMsg" placeholder="User message" />
+          <input type="text" id="learnTags" placeholder="Tags: not_iraqi, too_formal" />
+        </div>
+        <textarea id="learnBadReply" placeholder="Bad bot reply (optional)"></textarea>
+        <textarea id="learnBetterReply" placeholder="Better Iraqi reply"></textarea>
+        <textarea id="learnWhyBad" placeholder="Why bad (optional)"></textarea>
+        <button id="learnSubmit" style="background: var(--accent); color: var(--bg); border: none; border-radius: 6px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font);">Submit Correction</button>
+      </div>
+    </div>
+
+    <div class="memory-section">
+      <h3 style="font-size: 16px; font-weight: 500; margin-top: 32px; margin-bottom: 12px; border-top: 1px solid var(--border); padding-top: 24px;">Personal Memory Manager</h3>
+
+      <div class="toolbar">
+        <button id="memListBtn">List Files</button>
+        <button id="memSearchBtn">Search</button>
+        <button id="memNewBtn">New Memory</button>
+      </div>
+
+      <div class="file-list" id="memFileList">
+        <div style="color: var(--muted); font-size: 13px;">Click "List Files" to load memory files.</div>
+      </div>
+
+      <div id="memSearchPanel" class="learning-section hidden">
+        <h3>Search Memories</h3>
+        <div class="row">
+          <input type="text" id="memSearchQuery" placeholder="Search query..." />
+          <button id="memSearchDo" style="background: var(--accent); color: var(--bg); border: none; border-radius: 6px; padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;">Search</button>
+        </div>
+        <div id="memSearchResults" style="margin-top: 10px;"></div>
+      </div>
+
+      <div id="memAddPanel" class="learning-section hidden">
+        <h3>Add Memory</h3>
+        <div class="row">
+          <select id="memType" style="flex:1; background: var(--elevated); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px; color: var(--text); font-family: var(--font); outline: none;">
+            <option value="person">Person</option>
+            <option value="situation">Situation</option>
+            <option value="timeline">Timeline</option>
+            <option value="preference">Preference</option>
+            <option value="project">Project</option>
+            <option value="open_thread">Open Thread</option>
+            <option value="private_note">Private Note</option>
+          </select>
+          <input type="text" id="memTitle" placeholder="Title" style="flex:2; background: var(--elevated); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px; color: var(--text); outline: none;" />
+        </div>
+        <textarea id="memSummary" placeholder="Summary (one sentence)" style="width:100%; min-height:60px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 13px; font-family: var(--font); color: var(--text); outline: none; resize: vertical; margin-bottom:8px;"></textarea>
+        <div class="row">
+          <input type="text" id="memTags" placeholder="Tags: friend, work, client" style="flex:3; background: var(--elevated); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px; color: var(--text); outline: none;" />
+          <select id="memSensitivity" style="flex:1; background: var(--elevated); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 13px; color: var(--text); font-family: var(--font); outline: none;">
+            <option value="normal">Normal</option>
+            <option value="sensitive">Sensitive</option>
+          </select>
+        </div>
+        <button id="memSaveBtn" style="background: var(--accent); color: var(--bg); border: none; border-radius: 6px; padding: 7px 16px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font);">Save Memory</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    let token = '';
+    const api = (method, path, body) => {
+      const opts = { method, headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } };
+      if (body) opts.body = JSON.stringify(body);
+      return fetch(path, opts);
+    };
+
+    function show(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    async function loadFiles() {
+      try {
+        const res = await api('GET', '/admin/knowledge/files');
+        if (!res.ok) { show('Auth failed or error'); return; }
+        const data = await res.json();
+        const list = document.getElementById('fileList');
+        if (!data.files.length) {
+          list.innerHTML = '<div style="color: var(--muted);">No files in cache. Upload seed files first.</div>';
+          return;
+        }
+        list.innerHTML = data.files.map(f =>
+          `<div class="file" data-key="${f.key}">
+            <span class="key">${f.key}</span>
+            <span class="meta">${(f.size / 1024).toFixed(1)} KB</span>
+          </div>`
+        ).join('');
+        list.querySelectorAll('.file').forEach(el => {
+          el.addEventListener('click', () => openFile(el.dataset.key));
+        });
+        show(`Loaded ${data.count} files`);
+      } catch (e) {
+        show('Failed to load files: ' + e.message);
+      }
+    }
+
+    async function openFile(key) {
+      try {
+        const res = await api('GET', `/admin/knowledge/file?key=${encodeURIComponent(key)}`);
+        if (!res.ok) { show('File not found'); return; }
+        const data = await res.json();
+        document.getElementById('editor').classList.remove('hidden');
+        document.getElementById('editorKey').textContent = data.key;
+        document.getElementById('editorContent').value = data.content;
+      } catch (e) {
+        show('Error: ' + e.message);
+      }
+    }
+
+    document.getElementById('authBtn').addEventListener('click', () => {
+      token = document.getElementById('tokenInput').value;
+      if (!token) return;
+      document.getElementById('authStatus').textContent = 'Authenticated';
+      document.getElementById('adminContent').classList.remove('hidden');
+      document.getElementById('tokenInput').value = '';
+      loadFiles();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      try {
+        const res = await api('POST', '/admin/knowledge/refresh');
+        if (!res.ok) { show('Refresh failed'); return; }
+        show('Cache refreshed');
+        await loadFiles();
+      } catch (e) { show('Error: ' + e.message); }
+    });
+
+    document.getElementById('listBtn').addEventListener('click', loadFiles);
+
+    document.getElementById('newFileBtn').addEventListener('click', () => {
+      document.getElementById('editor').classList.remove('hidden');
+      document.getElementById('editorKey').textContent = '/new/file.md';
+      document.getElementById('editorContent').value = '';
+    });
+
+    document.getElementById('editorSave').addEventListener('click', async () => {
+      let key = document.getElementById('editorKey').textContent;
+      const content = document.getElementById('editorContent').value;
+      if (!key || !content) { show('Key and content required'); return; }
+      if (!key.startsWith('/')) key = '/' + key;
+      try {
+        const res = await api('POST', '/admin/knowledge/file', { key, content });
+        if (!res.ok) { show('Save failed'); return; }
+        show('Saved: ' + key);
+        await loadFiles();
+      } catch (e) { show('Error: ' + e.message); }
+    });
+
+    document.getElementById('editorDelete').addEventListener('click', async () => {
+      const key = document.getElementById('editorKey').textContent;
+      if (!confirm(`Delete ${key}?`)) return;
+      try {
+        const res = await api('DELETE', '/admin/knowledge/file', { key });
+        if (!res.ok) { show('Delete failed'); return; }
+        show('Deleted: ' + key);
+        document.getElementById('editor').classList.add('hidden');
+        await loadFiles();
+      } catch (e) { show('Error: ' + e.message); }
+    });
+
+    document.getElementById('editorCancel').addEventListener('click', () => {
+      document.getElementById('editor').classList.add('hidden');
+    });
+
+    document.getElementById('learnSubmit').addEventListener('click', async () => {
+      const userMessage = document.getElementById('learnUserMsg').value;
+      const betterReply = document.getElementById('learnBetterReply').value;
+      if (!userMessage || !betterReply) { show('User message and better reply required'); return; }
+      const tags = document.getElementById('learnTags').value.split(',').map(t => t.trim()).filter(Boolean);
+      const badReply = document.getElementById('learnBadReply').value;
+      const whyBad = document.getElementById('learnWhyBad').value;
+      try {
+        const res = await api('POST', '/admin/learning/md', { userMessage, badReply, betterReply, whyBad, tags });
+        if (!res.ok) { show('Failed to submit correction'); return; }
+        show('Correction saved');
+        document.getElementById('learnUserMsg').value = '';
+        document.getElementById('learnBadReply').value = '';
+        document.getElementById('learnBetterReply').value = '';
+        document.getElementById('learnWhyBad').value = '';
+        document.getElementById('learnTags').value = '';
+      } catch (e) { show('Error: ' + e.message); }
+    });
+
+    /* ---- Memory Management ---- */
+
+    async function loadMemoryFiles() {
+      try {
+        const res = await api('GET', '/admin/memory/list');
+        if (!res.ok) { show('Failed to load memories'); return; }
+        const data = await res.json();
+        const list = document.getElementById('memFileList');
+        const entries = Object.entries(data.files || {});
+        if (!entries.length) {
+          list.innerHTML = '<div style="color: var(--muted);">No memory files yet.</div>';
+          return;
+        }
+        list.innerHTML = entries.map(([type, info]) =>
+          `<div class="file" data-type="${type}">
+            <span class="key">${type}</span>
+            <span class="meta">${(info.size / 1024).toFixed(1)} KB</span>
+          </div>`
+        ).join('');
+        list.querySelectorAll('.file').forEach(el => {
+          el.addEventListener('click', () => openMemoryFile(el.dataset.type));
+        });
+        show(`Loaded ${entries.length} memory files`);
+      } catch (e) { show('Error: ' + e.message); }
+    }
+
+    async function openMemoryFile(type) {
+      try {
+        const res = await api('GET', `/admin/memory/file?type=${encodeURIComponent(type)}`);
+        if (!res.ok) { show('Memory file not found'); return; }
+        const data = await res.json();
+        document.getElementById('editor').classList.remove('hidden');
+        document.getElementById('editorKey').textContent = data.key;
+        document.getElementById('editorContent').value = data.content;
+      } catch (e) { show('Error: ' + e.message); }
+    }
+
+    document.getElementById('memListBtn').addEventListener('click', loadMemoryFiles);
+    document.getElementById('memNewBtn').addEventListener('click', () => {
+      document.getElementById('memAddPanel').classList.remove('hidden');
+    });
+
+    document.getElementById('memSearchBtn').addEventListener('click', () => {
+      const panel = document.getElementById('memSearchPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        document.getElementById('memSearchQuery').focus();
+      }
+    });
+
+    document.getElementById('memSearchDo').addEventListener('click', async () => {
+      const query = document.getElementById('memSearchQuery').value.trim();
+      if (!query) { show('Enter a search query'); return; }
+      try {
+        const res = await api('POST', '/admin/memory/search', { query });
+        if (!res.ok) { show('Search failed'); return; }
+        const data = await res.json();
+        const results = document.getElementById('memSearchResults');
+        if (!data.count) {
+          results.innerHTML = '<div style="color: var(--muted);">No matching memories.</div>';
+          return;
+        }
+        results.innerHTML = data.results.map(m =>
+          `<div style="padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px;">
+            <strong style="color: var(--accent);">${m.type}:</strong> ${m.title} — ${m.summary}
+            <span style="color: var(--muted); font-size: 11px;">[${(m.tags || []).join(', ')}]</span>
+          </div>`
+        ).join('');
+        show(`Found ${data.count} memories`);
+      } catch (e) { show('Error: ' + e.message); }
+    });
+
+    document.getElementById('memSaveBtn').addEventListener('click', async () => {
+      const type = document.getElementById('memType').value;
+      const title = document.getElementById('memTitle').value.trim();
+      const summary = document.getElementById('memSummary').value.trim();
+      const tags = document.getElementById('memTags').value.split(',').map(t => t.trim()).filter(Boolean);
+      const sensitivity = document.getElementById('memSensitivity').value;
+      if (!type || !title || !summary) { show('Title and summary required'); return; }
+      try {
+        const res = await api('POST', '/admin/memory/save', { type, title, summary, tags, sensitivity });
+        if (!res.ok) { show('Save failed'); return; }
+        show('Memory saved');
+        document.getElementById('memTitle').value = '';
+        document.getElementById('memSummary').value = '';
+        document.getElementById('memTags').value = '';
+        document.getElementById('memAddPanel').classList.add('hidden');
+        loadMemoryFiles();
+      } catch (e) { show('Error: ' + e.message); }
+    });
+  </script>
+</body>
+</html>

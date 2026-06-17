@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+node_modules/
+mobile/
+docs/
+server-test.err
+server-test.out
+memory/vector-memory.json
+.git/
+.expo/

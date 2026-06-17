@@ -1,0 +1,17 @@
+{
+  "name": "iraqi-character-bot",
+  "version": "1.0.0",
+  "description": "Iraqi character chatbot - not helpful first, Iraqi first",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "upload:seed-md": "node scripts/uploadSeedMdToR2.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1070.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "openai": "^4.67.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Iraqi Local",
+    "slug": "iraqi-local",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [],
+    "android": {
+      "package": "com.iraqilocal.bot",
+      "permissions": []
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}

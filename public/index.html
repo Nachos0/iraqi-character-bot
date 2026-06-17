@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iraqi Character Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Iraqi Character Bot</h1>
+      <p class="subtitle">Not helpful first. Iraqi first.</p>
+    </header>
+
+    <div class="toolbar">
+      <select id="mode">
+        <option value="original">Original</option>
+        <option value="rough" selected>Rough</option>
+        <option value="formal">Formal</option>
+      </select>
+      <label class="roast-toggle" title="Direct friend roast mode">
+        <input type="checkbox" id="directRoastMode">
+        <span>Direct friend roast mode</span>
+      </label>
+      <select id="directRoastLevel" aria-label="Direct roast level">
+        <option value="1">Light</option>
+        <option value="2" selected>Medium</option>
+        <option value="3">Strong</option>
+      </select>
+      <div style="flex:1"></div>
+      <div class="toolbar-group">
+        <button class="recent-memories-btn hidden" id="recentMemBtn">Recent memories</button>
+        <label class="memory-toggle" id="memoryToggle" title="Show memory events">
+          <span>🧠</span>
+          <div class="memory-toggle-switch">
+            <input type="checkbox" id="memoryToggleCheck" checked>
+            <div class="slider"></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="roast-settings" id="roastSettings">
+      <span>This makes the bot speak rougher directly to you, like a close Iraqi friend. You can turn it off anytime.</span>
+      <button id="turnOffRoastSettings" type="button">Turn off roast mode</button>
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <div class="message bot">
+        <div class="bubble">
+          شوف خويه، هاي شلونك؟ اكتبلي شي نحچي عنه.
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <div class="roast-active-chip hidden" id="roastActiveChip">
+        <span>🔥 Direct friend roast mode ON</span>
+        <button id="turnOffRoastChip" type="button">Turn off</button>
+      </div>
+      <input type="text" id="messageInput" placeholder="اكتب شي..." autofocus>
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
