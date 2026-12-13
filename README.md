@@ -1,6 +1,6 @@
 # Iraqi Character Bot
 
-A chatbot that speaks like a real Iraqi person — funny, sarcastic, direct, and not a corporate assistant.
+I built this to chat in Iraqi Arabic. The part I found interesting was memory. When the bot picks up a detail it could remember, you get to review it and choose what to save.
 
 ## Install
 
